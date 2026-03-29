@@ -1000,6 +1000,160 @@
       color: #4f4540;
     }
 
+    /* ─── PRODUCT DRAWER ─── */
+    .drawer-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.52);
+      z-index: 200; opacity: 0; pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .drawer-overlay.open { opacity: 1; pointer-events: all; }
+
+    .drawer {
+      position: fixed; top: 0; right: 0;
+      width: 560px; height: 100vh;
+      background: #fff; z-index: 201;
+      transform: translateX(100%);
+      transition: transform 0.38s cubic-bezier(0.4,0,0.2,1);
+      display: flex; flex-direction: column; overflow: hidden;
+      box-shadow: -8px 0 48px rgba(0,0,0,0.18);
+    }
+    .drawer.open { transform: translateX(0); }
+
+    .drawer-header {
+      display: flex; align-items: center;
+      justify-content: space-between;
+      padding: 20px 28px;
+      border-bottom: 1px solid rgba(37,22,14,0.08);
+      flex-shrink: 0; background: #fff;
+    }
+    .drawer-header-name {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 500; font-size: 20px;
+      letter-spacing: -0.5px; color: #1c1c18;
+    }
+    .drawer-header-type {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 400; font-size: 12px; color: #9c9080; margin-top: 2px;
+    }
+    .drawer-close {
+      width: 38px; height: 38px;
+      background: #f7f4f0; border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; color: #25160e; flex-shrink: 0; transition: background 0.2s;
+    }
+    .drawer-close:hover { background: #ede8e3; }
+
+    .drawer-body { overflow-y: auto; flex: 1; }
+
+    .drawer-visual {
+      height: 220px; position: relative; overflow: hidden;
+      display: flex; align-items: flex-end; padding: 20px 28px;
+      transition: background 0.4s ease;
+    }
+    .drawer-visual-num {
+      position: absolute; right: -10px; bottom: -20px;
+      font-family: 'Newsreader', sans-serif; font-style: italic;
+      font-size: 200px; line-height: 1;
+      color: rgba(255,255,255,0.1); user-select: none; pointer-events: none;
+    }
+    .drawer-visual-badge {
+      position: relative; z-index: 1;
+      padding: 5px 12px; background: rgba(255,255,255,0.95);
+      font-family: 'Manrope', sans-serif; font-weight: 800;
+      font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase;
+    }
+
+    .drawer-section {
+      padding: 22px 28px;
+      border-bottom: 1px solid rgba(37,22,14,0.06);
+    }
+    .drawer-section-label {
+      font-family: 'Manrope', sans-serif; font-weight: 700;
+      font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+      color: #c0b4a8; margin-bottom: 14px;
+    }
+
+    .drawer-price-was {
+      font-family: 'Manrope', sans-serif; font-size: 13px;
+      color: #b4aaa0; text-decoration: line-through; margin-bottom: 2px;
+    }
+    .drawer-price-now {
+      font-family: 'Montserrat', sans-serif; font-weight: 500;
+      font-size: 42px; letter-spacing: -2px; color: #25160e;
+      line-height: 1; margin-bottom: 6px;
+    }
+    .drawer-price-installment {
+      font-family: 'Manrope', sans-serif; font-size: 13px; color: #5e604d;
+    }
+
+    .drawer-colors-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+    .drawer-color-opt {
+      display: flex; align-items: center; gap: 10px;
+      padding: 9px 14px; border: 1.5px solid rgba(37,22,14,0.12);
+      cursor: pointer; transition: border-color 0.2s; background: #fff;
+    }
+    .drawer-color-opt.selected { border-color: #25160e; }
+    .drawer-color-circle {
+      width: 16px; height: 16px; border-radius: 50%;
+      border: 1.5px solid rgba(0,0,0,0.12); flex-shrink: 0;
+    }
+    .drawer-color-name {
+      font-family: 'Manrope', sans-serif; font-weight: 600;
+      font-size: 11px; letter-spacing: 0.3px; color: #25160e;
+    }
+
+    .drawer-specs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+    .drawer-spec-row {
+      padding: 10px 0; border-bottom: 1px solid rgba(37,22,14,0.05);
+      display: flex; flex-direction: column;
+    }
+    .drawer-spec-label {
+      font-family: 'Manrope', sans-serif; font-weight: 700;
+      font-size: 9px; letter-spacing: 1.2px; text-transform: uppercase;
+      color: #c0b4a8; margin-bottom: 3px;
+    }
+    .drawer-spec-value {
+      font-family: 'Manrope', sans-serif; font-weight: 600;
+      font-size: 13px; color: #25160e;
+    }
+
+    .drawer-services-list { display: flex; flex-direction: column; gap: 10px; }
+    .drawer-service-item {
+      display: flex; align-items: center; gap: 12px;
+      font-family: 'Manrope', sans-serif; font-weight: 600;
+      font-size: 12px; color: #25160e;
+    }
+    .drawer-service-item::before {
+      content: '';
+      width: 20px; height: 20px; border-radius: 50%;
+      background: #eaf0e4 url("data:image/svg+xml,%3Csvg width='10' height='8' viewBox='0 0 10 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 4L3.5 6.5L9 1' stroke='%233a4c28' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/10px;
+      flex-shrink: 0;
+    }
+
+    .drawer-footer {
+      border-top: 1px solid rgba(37,22,14,0.08);
+      padding: 20px 28px;
+      display: flex; flex-direction: column; gap: 10px;
+      flex-shrink: 0; background: #fff;
+    }
+    .drawer-btn-buy {
+      display: block; background: #25160e; color: #fff;
+      text-align: center; text-decoration: none; padding: 18px 32px;
+      font-family: 'Manrope', sans-serif; font-weight: 700;
+      font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase;
+      transition: background 0.2s; cursor: pointer; border: none; width: 100%;
+    }
+    .drawer-btn-buy:hover { background: #3c2a21; }
+    .drawer-btn-view {
+      display: block; background: transparent; color: #25160e;
+      text-align: center; text-decoration: none; padding: 13px 32px;
+      font-family: 'Manrope', sans-serif; font-weight: 600;
+      font-size: 11px; letter-spacing: 1px; text-transform: uppercase;
+      border: 1.5px solid rgba(37,22,14,0.2); transition: border-color 0.2s;
+    }
+    .drawer-btn-view:hover { border-color: #25160e; }
+
     /* ─── BUY BOX ─── */
     .section-buybox {
       background: #f7f4f0;
@@ -2353,14 +2507,187 @@
 
 </div>
 
+<!-- ─── PRODUCT DRAWER ─── -->
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<aside class="drawer" id="productDrawer" role="dialog" aria-modal="true" aria-label="Product detail">
+  <div class="drawer-header">
+    <div>
+      <div class="drawer-header-name" id="dName">—</div>
+      <div class="drawer-header-type" id="dType">—</div>
+    </div>
+    <button class="drawer-close" id="drawerClose" aria-label="Close panel">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <path d="M4 4L16 16M16 4L4 16" stroke="#25160e" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+  <div class="drawer-body">
+    <div class="drawer-visual" id="dVisual">
+      <div class="drawer-visual-num" id="dNum"></div>
+      <span class="drawer-visual-badge" id="dBadge"></span>
+    </div>
+
+    <div class="drawer-section">
+      <div class="drawer-section-label">Price</div>
+      <div class="drawer-price-was" id="dPriceWas"></div>
+      <div class="drawer-price-now" id="dPriceNow"></div>
+      <div class="drawer-price-now" id="dPriceSee" style="display:none;font-size:17px">See price online →</div>
+      <div class="drawer-price-installment" id="dMonthly"></div>
+    </div>
+
+    <div class="drawer-section" id="dColorsSection">
+      <div class="drawer-section-label">Available Colors</div>
+      <div class="drawer-colors-grid" id="dColors"></div>
+    </div>
+
+    <div class="drawer-section">
+      <div class="drawer-section-label">Dimensions &amp; Specs</div>
+      <div class="drawer-specs-grid" id="dSpecs"></div>
+    </div>
+
+    <div class="drawer-section">
+      <div class="drawer-section-label">Features</div>
+      <div id="dFeatures" style="display:flex;flex-wrap:wrap;gap:6px;padding-top:4px"></div>
+    </div>
+
+    <div class="drawer-section">
+      <div class="drawer-section-label">Included in Your Purchase</div>
+      <ul class="drawer-services-list">
+        <li class="drawer-service-item">Free delivery to your home</li>
+        <li class="drawer-service-item">Full assembly by our team</li>
+        <li class="drawer-service-item">White-glove room placement</li>
+        <li class="drawer-service-item">Old sofa removal on same day</li>
+        <li class="drawer-service-item">0% interest installments available</li>
+      </ul>
+    </div>
+  </div>
+  <div class="drawer-footer">
+    <a class="drawer-btn-buy" id="dBuyBtn" href="#" target="_blank">Buy Now on Budwing.com →</a>
+    <a class="drawer-btn-view" id="dViewBtn" href="#" target="_blank">View Full Product Details</a>
+  </div>
+</aside>
+
 <script>
-  document.querySelectorAll('.persona-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.persona-btn').forEach(b => b.classList.remove('active'));
+(function () {
+  var overlay  = document.getElementById('drawerOverlay');
+  var drawer   = document.getElementById('productDrawer');
+  var closeBtn = document.getElementById('drawerClose');
+
+  /* ─── intercept every "View & Configure" button ─── */
+  document.querySelectorAll('.product-card .card-cta').forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      openDrawer(btn.closest('.product-card'), btn.href);
+    });
+  });
+
+  overlay.addEventListener('click', closeDrawer);
+  closeBtn.addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDrawer(); });
+
+  /* ─── populate & open drawer ─── */
+  function openDrawer(card, url) {
+    var imgArea  = card.querySelector('.card-img-area');
+    var badgeEl  = imgArea.querySelector('.card-badge');
+
+    /* header */
+    document.getElementById('dName').textContent = card.querySelector('.card-name').textContent;
+    document.getElementById('dType').textContent = card.querySelector('.card-type').textContent;
+
+    /* visual strip */
+    var dVisual = document.getElementById('dVisual');
+    dVisual.style.background = imgArea.style.background;
+    document.getElementById('dNum').textContent  = imgArea.querySelector('.card-bg-num').textContent;
+    var dBadge = document.getElementById('dBadge');
+    dBadge.textContent  = badgeEl.textContent;
+    dBadge.style.color  = badgeEl.style.color;
+
+    /* price */
+    var priceNow     = card.querySelector('.price-now');
+    var priceWas     = card.querySelector('.price-was');
+    var priceInstall = card.querySelector('.price-installment');
+    document.getElementById('dPriceWas').textContent = priceWas ? priceWas.textContent : '';
+    document.getElementById('dPriceNow').style.display  = priceNow ? '' : 'none';
+    document.getElementById('dPriceSee').style.display  = priceNow ? 'none' : '';
+    if (priceNow) document.getElementById('dPriceNow').textContent = priceNow.textContent;
+    document.getElementById('dMonthly').textContent = priceInstall ? priceInstall.textContent : '';
+
+    /* colors */
+    var colorsGrid = document.getElementById('dColors');
+    colorsGrid.innerHTML = '';
+    card.querySelectorAll('.card-swatches .swatch').forEach(function (sw) {
+      if (sw.tagName !== 'DIV') return;
+      var opt = document.createElement('div');
+      opt.className = 'drawer-color-opt';
+      opt.innerHTML =
+        '<div class="drawer-color-circle" style="background:' + sw.style.background + '"></div>' +
+        '<div class="drawer-color-name">'  + (sw.title || '') + '</div>';
+      opt.addEventListener('click', function () {
+        colorsGrid.querySelectorAll('.drawer-color-opt').forEach(function (o) { o.classList.remove('selected'); });
+        opt.classList.add('selected');
+      });
+      colorsGrid.appendChild(opt);
+    });
+    var colorsSection = document.getElementById('dColorsSection');
+    colorsSection.style.display = colorsGrid.children.length ? '' : 'none';
+    if (colorsGrid.children.length) colorsGrid.children[0].classList.add('selected');
+
+    /* specs */
+    var specsGrid = document.getElementById('dSpecs');
+    specsGrid.innerHTML = '';
+    var dimsEl = card.querySelector('.card-dims');
+    if (dimsEl) {
+      var parts = dimsEl.textContent.split('\u00b7').map(function (p) { return p.trim(); });
+      var rows = [
+        { label: 'Overall size', value: parts[0] || '\u2014' },
+        { label: 'Seats',        value: parts[1] || '\u2014' },
+        { label: parts[2] && /bed/i.test(parts[2]) ? 'Bed size' : 'Detail',
+          value: parts[2] ? parts[2].replace(/Bed:\s*/i, '') : '\u2014' }
+      ];
+      rows.forEach(function (r) {
+        specsGrid.innerHTML +=
+          '<div class="drawer-spec-row">' +
+          '<div class="drawer-spec-label">' + r.label + '</div>' +
+          '<div class="drawer-spec-value">' + r.value + '</div>' +
+          '</div>';
+      });
+    }
+
+    /* feature chips */
+    var featDiv = document.getElementById('dFeatures');
+    featDiv.innerHTML = '';
+    card.querySelectorAll('.card-chips .chip').forEach(function (chip) {
+      var s = document.createElement('span');
+      s.className = 'chip' + (chip.classList.contains('green') ? ' green' : '');
+      s.textContent = chip.textContent;
+      featDiv.appendChild(s);
+    });
+
+    /* CTAs */
+    document.getElementById('dBuyBtn').href  = url || '#';
+    document.getElementById('dViewBtn').href = url || '#';
+
+    /* open */
+    overlay.classList.add('open');
+    drawer.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    drawer.scrollTop = 0;
+  }
+
+  function closeDrawer() {
+    overlay.classList.remove('open');
+    drawer.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  /* ─── persona filter ─── */
+  document.querySelectorAll('.persona-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.persona-btn').forEach(function (b) { b.classList.remove('active'); });
       btn.classList.add('active');
-      const filter = btn.dataset.filter;
-      document.querySelectorAll('.product-card').forEach(card => {
-        const tags = card.dataset.tags || '';
+      var filter = btn.dataset.filter;
+      document.querySelectorAll('.product-card').forEach(function (card) {
+        var tags = card.dataset.tags || '';
         if (filter === 'all' || tags.split(' ').includes(filter)) {
           card.classList.remove('hidden');
         } else {
@@ -2369,6 +2696,7 @@
       });
     });
   });
+})();
 </script>
 </body>
 </html>
