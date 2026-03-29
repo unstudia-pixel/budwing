@@ -999,6 +999,399 @@
       line-height: 20px;
       color: #4f4540;
     }
+
+    /* ─── BUY BOX ─── */
+    .section-buybox {
+      background: #f7f4f0;
+      padding: 128px 0 80px;
+    }
+
+    .buybox-wrapper {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 48px;
+    }
+
+    .buybox-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 64px;
+      margin-bottom: 64px;
+    }
+
+    .buybox-top-left { max-width: 600px; }
+
+    .buybox-eyebrow {
+      display: block;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 400;
+      font-size: 12px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #5e604d;
+      margin-bottom: 16px;
+    }
+
+    .buybox-heading {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 400;
+      font-size: 48px;
+      line-height: 52px;
+      letter-spacing: -2px;
+      color: #1c1c18;
+      margin-bottom: 20px;
+    }
+
+    .buybox-sub {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 400;
+      font-size: 17px;
+      line-height: 28px;
+      color: #504442;
+    }
+
+    .buybox-trust-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-top: 8px;
+      border-left: 2px solid rgba(37,22,14,0.1);
+      padding-left: 40px;
+      flex-shrink: 0;
+    }
+
+    .buybox-trust-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 600;
+      font-size: 12px;
+      letter-spacing: 0.5px;
+      color: #25160e;
+    }
+
+    .trust-dot {
+      width: 6px;
+      height: 6px;
+      background: #586330;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* PERSONA BAR */
+    .persona-bar {
+      display: flex;
+      align-items: stretch;
+      background: #25160e;
+      margin-bottom: 48px;
+    }
+
+    .persona-bar-label {
+      padding: 18px 28px;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 400;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      white-space: nowrap;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      border-right: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .persona-btns {
+      display: flex;
+      flex: 1;
+    }
+
+    .persona-btn {
+      flex: 1;
+      padding: 18px 10px;
+      background: transparent;
+      border: none;
+      border-right: 1px solid rgba(255,255,255,0.06);
+      font-family: 'Manrope', sans-serif;
+      font-weight: 600;
+      font-size: 10px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+    }
+
+    .persona-btn:last-child { border-right: none; }
+
+    .persona-btn:hover {
+      background: rgba(255,255,255,0.05);
+      color: rgba(255,255,255,0.85);
+    }
+
+    .persona-btn.active {
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+    }
+
+    /* PRODUCT GRID */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: rgba(37,22,14,0.07);
+      border: 1px solid rgba(37,22,14,0.07);
+      margin-bottom: 40px;
+    }
+
+    .product-card {
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .product-card:hover {
+      z-index: 2;
+      box-shadow: 0 16px 48px rgba(37,22,14,0.14);
+    }
+
+    .product-card.hidden { display: none; }
+
+    .card-img-area {
+      height: 196px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      padding: 20px 24px;
+    }
+
+    .card-bg-num {
+      position: absolute;
+      right: -8px;
+      top: 50%;
+      transform: translateY(-58%);
+      font-family: 'Newsreader', sans-serif;
+      font-style: italic;
+      font-size: 148px;
+      line-height: 1;
+      color: rgba(255,255,255,0.13);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .card-badge {
+      position: relative;
+      z-index: 1;
+      display: inline-block;
+      padding: 5px 12px;
+      background: rgba(255,255,255,0.96);
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .card-body {
+      padding: 22px 24px 0;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-name {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 500;
+      font-size: 22px;
+      letter-spacing: -0.5px;
+      color: #1c1c18;
+      margin-bottom: 3px;
+    }
+
+    .card-type {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 400;
+      font-size: 12px;
+      color: #7c7062;
+      margin-bottom: 14px;
+    }
+
+    .card-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 14px;
+    }
+
+    .chip {
+      display: inline-block;
+      background: #f7f4f0;
+      border: 1px solid rgba(37,22,14,0.1);
+      padding: 4px 9px;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: 8.5px;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+      color: #3c2a21;
+    }
+
+    .chip.green {
+      background: #eaf0e4;
+      border-color: rgba(88,99,48,0.2);
+      color: #3a4c28;
+    }
+
+    .card-dims {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 400;
+      font-size: 12px;
+      color: #9c9080;
+      padding-bottom: 14px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(37,22,14,0.06);
+    }
+
+    .card-dims strong {
+      color: #504442;
+      font-weight: 600;
+    }
+
+    .card-swatches {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .swatch {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(0,0,0,0.1);
+      flex-shrink: 0;
+    }
+
+    .swatch-label {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 400;
+      font-size: 11px;
+      color: #9c9080;
+    }
+
+    .card-pricing { margin-top: auto; padding: 0; margin-bottom: 16px; }
+
+    .price-was {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 400;
+      font-size: 12px;
+      color: #b4aaa0;
+      text-decoration: line-through;
+      margin-bottom: 1px;
+    }
+
+    .price-now {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 500;
+      font-size: 30px;
+      letter-spacing: -1px;
+      color: #25160e;
+      margin-bottom: 3px;
+    }
+
+    .price-see {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 400;
+      font-size: 18px;
+      color: #25160e;
+      margin-bottom: 3px;
+    }
+
+    .price-installment {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 400;
+      font-size: 12px;
+      color: #5e604d;
+    }
+
+    .card-cta {
+      display: block;
+      background: #25160e;
+      color: #fff;
+      text-align: center;
+      text-decoration: none;
+      padding: 16px 24px;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: background 0.2s;
+      margin-top: 16px;
+    }
+
+    .card-cta:hover { background: #3c2a21; }
+
+    /* VIEW ALL + FOOTER */
+    .buybox-view-all {
+      text-align: center;
+      padding: 20px;
+      margin-bottom: 32px;
+    }
+
+    .buybox-view-all a {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      color: #25160e;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(37,22,14,0.3);
+      padding-bottom: 2px;
+      transition: border-color 0.2s;
+    }
+
+    .buybox-view-all a:hover { border-color: #25160e; }
+
+    .buybox-footer-bar {
+      background: #fff;
+      border: 1px solid rgba(37,22,14,0.08);
+      padding: 40px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .buybox-footer-bar p {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 400;
+      font-size: 18px;
+      color: #504442;
+    }
+
+    .buybox-footer-bar a {
+      display: inline-block;
+      background: #25160e;
+      padding: 16px 40px;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #fff;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.2s;
+    }
+
+    .buybox-footer-bar a:hover { background: #3c2a21; }
   </style>
 </head>
 <body>
@@ -1193,6 +1586,587 @@
     </div>
   </section>
 
+  <!-- ─── BUY BOX: SHOP THE COLLECTION ─── -->
+  <section class="section-buybox" id="shop">
+    <div class="buybox-wrapper">
+
+      <!-- HEADER -->
+      <div class="buybox-top">
+        <div class="buybox-top-left">
+          <span class="buybox-eyebrow">Shop the Collection</span>
+          <h2 class="buybox-heading">Find the One That Was<br>Made for Your Life.</h2>
+          <p class="buybox-sub">Whether you need a sofa that sleeps guests, survives a toddler and a dog, or simply makes the room look like it belongs in a magazine — there's a Budwing built exactly for that. Filter below by what actually matters to you.</p>
+        </div>
+        <div class="buybox-trust-col">
+          <div class="buybox-trust-item"><span class="trust-dot"></span>Made in Portugal — every single unit</div>
+          <div class="buybox-trust-item"><span class="trust-dot"></span>Pay in 3×, 6×, 9× or 12× — 0% interest</div>
+          <div class="buybox-trust-item"><span class="trust-dot"></span>Assembly + room delivery included</div>
+          <div class="buybox-trust-item"><span class="trust-dot"></span>Lifetime structural warranty</div>
+          <div class="buybox-trust-item"><span class="trust-dot"></span>100,000+ customers across Europe</div>
+          <div class="buybox-trust-item"><span class="trust-dot"></span>Waterproofing &amp; cleaning available</div>
+        </div>
+      </div>
+
+      <!-- PERSONA / FILTER BAR -->
+      <div class="persona-bar">
+        <span class="persona-bar-label">I need a sofa that…</span>
+        <div class="persona-btns">
+          <button class="persona-btn active" data-filter="all">Works for everyone</button>
+          <button class="persona-btn" data-filter="sofa-bed">Sleeps guests too</button>
+          <button class="persona-btn" data-filter="storage">Has storage</button>
+          <button class="persona-btn" data-filter="chaise">Has a chaise longue</button>
+          <button class="persona-btn" data-filter="large">Fits the whole family</button>
+          <button class="persona-btn" data-filter="compact">Fits a small space</button>
+          <button class="persona-btn" data-filter="pet-proof">Survives kids &amp; pets</button>
+        </div>
+      </div>
+
+      <!-- PRODUCT GRID -->
+      <div class="product-grid" id="productGrid">
+
+        <!-- 1. LORENZO -->
+        <div class="product-card" data-tags="sofa-bed chaise storage">
+          <div class="card-img-area" style="background:linear-gradient(135deg,#3c2a21,#6c4a38)">
+            <div class="card-bg-num">3</div>
+            <span class="card-badge" style="color:#3c2a21">Most Popular</span>
+          </div>
+          <div class="card-body">
+            <div class="card-name">Lorenzo</div>
+            <div class="card-type">3-Seater Sofa Bed · Reversible Chaise Longue</div>
+            <div class="card-chips">
+              <span class="chip">Sofa Bed</span>
+              <span class="chip">Chaise</span>
+              <span class="chip green">Storage</span>
+              <span class="chip">Reversible</span>
+            </div>
+            <div class="card-dims"><strong>248 × 157 cm</strong> &nbsp;·&nbsp; 3 seats &nbsp;·&nbsp; Bed: 201 × 134 cm</div>
+            <div class="card-swatches">
+              <div class="swatch" style="background:#7a7a80" title="Grey"></div>
+              <span class="swatch-label">Grey — 1 color</span>
+            </div>
+            <div class="card-pricing">
+              <div class="price-was">Was €799</div>
+              <div class="price-now">€599</div>
+              <div class="price-installment">or 12× €50/mo · 0% interest</div>
+            </div>
+            <a href="https://budwing.com/en/products/sofa-cama-3-lugares-com-chaise-longue-lorenzo" class="card-cta" target="_blank">View &amp; Configure →</a>
+          </div>
+        </div>
+
+        <!-- 2. LAUREN -->
+        <div class="product-card" data-tags="sofa-bed chaise storage large">
+          <div class="card-img-area" style="background:linear-gradient(135deg,#2c4430,#4a6c48)">
+            <div class="card-bg-num">4</div>
+            <span class="card-badge" style="color:#2c4430">Best Seller</span>
+          </div>
+          <div class="card-body">
+            <div class="card-name">Lauren</div>
+            <div class="card-type">4-Seater Sofa Bed · Reversible Chaise Longue</div>
+            <div class="card-chips">
+              <span class="chip">Sofa Bed</span>
+              <span class="chip">Chaise</span>
+              <span class="chip green">Storage</span>
+              <span class="chip green">4 Seats</span>
+            </div>
+            <div class="card-dims"><strong>269 × 158 cm</strong> &nbsp;·&nbsp; 4 seats &nbsp;·&nbsp; Bed: 221 × 140 cm</div>
+            <div class="card-swatches">
+              <div class="swatch" style="background:#d4c4a0" title="Neutral Beige"></div>
+              <div class="swatch" style="background:#4a5c40" title="Forest Green"></div>
+              <div class="swatch" style="background:#3a4c38" title="Fir Green"></div>
+              <div class="swatch" style="background:#8a8a8c" title="Pure Gray"></div>
+              <span class="swatch-label">4 colors</span>
+            </div>
+            <div class="card-pricing">
+              <div class="price-was">Was €999</div>
+              <div class="price-now">€869</div>
+              <div class="price-installment">or 12× €72/mo · 0% interest</div>
+            </div>
+            <a href="https://budwing.com/en/products/sofa-cama-4-lugares-com-chaise-longue-reversivel-lauren" class="card-cta" target="_blank">View &amp; Configure →</a>
+          </div>
+        </div>
+
+        <!-- 3. ORLANDO — pet/kid friendly -->
+        <div class="product-card" data-tags="sofa-bed chaise storage pet-proof">
+          <div class="card-img-area" style="background:linear-gradient(135deg,#4c5430,#6c7850)">
+            <div class="card-bg-num">4</div>
+            <span class="card-badge" style="color:#4c5430">Pet &amp; Kid Friendly</span>
+          </div>
+          <div class="card-body">
+            <div class="card-name">Orlando</div>
+            <div class="card-type">4-Seater Sofa Bed · Stain-Resistant Fabric</div>
+            <div class="card-chips">
+              <span class="chip">Sofa Bed</span>
+              <span class="chip">Chaise</span>
+              <span class="chip green">Storage</span>
+              <span class="chip green">Stain-Resistant</span>
+            </div>
+            <div class="card-dims"><strong>221 × 123 cm</strong> &nbsp;·&nbsp; 4 seats &nbsp;·&nbsp; Bed: 200 × 123 cm</div>
+            <div class="card-swatches">
+              <div class="swatch" style="background:#d8c8b0" title="Beige Sand"></div>
+              <div class="swatch" style="background:#8c8c90" title="Grey Stone"></div>
+              <div class="swatch" style="background:#8c6448" title="Brown Earth"></div>
+              <span class="swatch-label">3 colors</span>
+            </div>
+            <div class="card-pricing">
+              <div class="price-was">Was €799</div>
+              <div class="price-now">€679</div>
+              <div class="price-installment">or 12× €57/mo · 0% interest</div>
+            </div>
+            <a href="https://budwing.com/en/products/sofa-cama-4-lugares-com-chaise-longue-e-arrumacao-orlando" class="card-cta" target="_blank">View &amp; Configure →</a>
+          </div>
+        </div>
+
+        <!-- 4. JOHN -->
+        <div class="product-card" data-tags="sofa-bed chaise large">
+          <div class="card-img-area" style="background:linear-gradient(135deg,#28303c,#485060)">
+            <div class="card-bg-num">4</div>
+            <span class="card-badge" style="color:#28303c">Premium Comfort</span>
+          </div>
+          <div class="card-body">
+            <div class="card-name">John</div>
+            <div class="card-type">4-Seater Sofa Bed · Adjustable Headrests + 2 Poufs</div>
+            <div class="card-chips">
+              <span class="chip">Sofa Bed</span>
+              <span class="chip">Chaise</span>
+              <span class="chip green">Adj. Headrests</span>
+              <span class="chip">+ 2 Poufs</span>
+            </div>
+            <div class="card-dims"><strong>263 × 127 cm</strong> &nbsp;·&nbsp; 4 seats &nbsp;·&nbsp; Bed: 201 × 127 cm</div>
+            <div class="card-swatches">
+              <div class="swatch" style="background:#1c1c1c" title="Ebony Black"></div>
+              <div class="swatch" style="background:#585858" title="Graphite Gray"></div>
+              <div class="swatch" style="background:#a4a4a8" title="Mist Gray"></div>
+              <span class="swatch-label">3 colors</span>
+            </div>
+            <div class="card-pricing">
+              <div class="price-was">Was €899</div>
+              <div class="price-now">€799</div>
+              <div class="price-installment">or 12× €67/mo · 0% interest</div>
+            </div>
+            <a href="https://budwing.com/en/products/sofa-cama-4-lugares-com-chaise-longue-reversivel-john" class="card-cta" target="_blank">View &amp; Configure →</a>
+          </div>
+        </div>
+
+        <!-- 5. ENZO -->
+        <div class="product-card" data-tags="sofa-bed">
+          <div class="card-img-area" style="background:linear-gradient(135deg,#4c3020,#7c5040)">
+            <div class="card-bg-num">3</div>
+            <span class="card-badge" style="color:#4c3020">Best Value</span>
+          </div>
+          <div class="card-body">
+            <div class="card-name">Enzo</div>
+            <div class="card-type">3-Seater Sofa Bed · Reversible Configuration</div>
+            <div class="card-chips">
+              <span class="chip">Sofa Bed</span>
+              <span class="chip">Reversible Arms</span>
+            </div>
+            <div class="card-dims"><strong>218 × 152 cm</strong> &nbsp;·&nbsp; 3 seats &nbsp;·&nbsp; Bed: 199 × 138 cm</div>
+            <div class="card-swatches">
+              <div class="swatch" style="background:#f0e8d8" title="Ivory Beige"></div>
+              <div class="swatch" style="background:#4c4c50" title="Volcanic Grey"></div>
+              <span class="swatch-label">2 colors</span>
+            </div>
+            <div class="card-pricing">
+              <div class="price-was">Was €799</div>
+              <div class="price-now">€559</div>
+              <div class="price-installment">or 12× €47/mo · 0% interest</div>
+            </div>
+            <a href="https://budwing.com/en/products/sofa-cama-3-lugares-com-chaise-longue-enzo" class="card-cta" target="_blank">View &amp; Configure →</a>
+          </div>
+        </div>
+
+        <!-- 6. ELORA — statement / large -->
+        <div class="product-card" data-tags="chaise large">
+          <div class="card-img-area" style="background:linear-gradient(135deg,#5c4c2c,#8c7048)">
+            <div class="card-bg-num">5</div>
+            <span class="card-badge" style="color:#5c4c2c">Statement Piece</span>
+          </div>
+          <div class="card-body">
+            <div class="card-name">Elora</div>
+            <div class="card-type">5-Seater · Chaise Longue · Adjustable Headrests</div>
+            <div class="card-chips">
+              <span class="chip green">5 Seats</span>
+              <span class="chip">Chaise</span>
+              <span class="chip green">Adj. Headrests</span>
+              <span class="chip">Recycled Fabric</span>
+            </div>
+            <div class="card-dims"><strong>301.5 × 116 cm</strong> &nbsp;·&nbsp; 5 seats &nbsp;·&nbsp; HR foam 35 kg</div>
+            <div class="card-swatches">
+              <div class="swatch" style="background:#c4a888" title="Sand Brown"></div>
+              <span class="swatch-label">Sand Brown</span>
+            </div>
+            <div class="card-pricing">
+              <div class="price-was">Was €1.399</div>
+              <div class="price-now">€839</div>
+              <div class="price-installment">or 12× €70/mo · 0% interest</div>
+            </div>
+            <a href="https://budwing.com/en/products/sofa-3-lugares-com-pernas-altas-metal-elora" class="card-cta" target="_blank">View &amp; Configure →</a>
+          </div>
+        </div>
+
+        <!-- 7. OLIVER — full feature -->
+        <div class="product-card" data-tags="sofa-bed chaise storage">
+          <div class="card-img-area" style="background:linear-gradient(135deg,#303840,#505860)">
+            <div class="card-bg-num">3</div>
+            <span class="card-badge" style="color:#303840">All Features Included</span>
+          </div>
+          <div class="card-body">
+            <div class="card-name">Oliver</div>
+            <div class="card-type">3-Seater Sofa Bed · Reclining Back · Sliding Seat</div>
+            <div class="card-chips">
+              <span class="chip">Sofa Bed</span>
+              <span class="chip">Chaise</span>
+              <span class="chip green">Storage</span>
+              <span class="chip green">Reclining Back</span>
+              <span class="chip green">Sliding Seat</span>
+            </div>
+            <div class="card-dims"><strong>240 × 118 cm</strong> &nbsp;·&nbsp; 3 seats &nbsp;·&nbsp; Bed: 201 × 118 cm</div>
+            <div class="card-swatches">
+              <div class="swatch" style="background:#7c7c80" title="Steel Gray"></div>
+              <div class="swatch" style="background:#2c4488" title="Cobalt Blue"></div>
+              <div class="swatch" style="background:#a8a8ac" title="Silver Gray"></div>
+              <span class="swatch-label">3 colors</span>
+            </div>
+            <div class="card-pricing">
+              <div class="price-see">See price →</div>
+              <div class="price-installment">Interest-free installments available</div>
+            </div>
+            <a href="https://budwing.com/en/collections/todos-os-sofas" class="card-cta" target="_blank">View &amp; Configure →</a>
+          </div>
+        </div>
+
+        <!-- 8. VOGUE — easybed -->
+        <div class="product-card" data-tags="sofa-bed chaise storage">
+          <div class="card-img-area" style="background:linear-gradient(135deg,#3c3c30,#606054)">
+            <div class="card-bg-num">4</div>
+            <span class="card-badge" style="color:#3c3c30">1-Hand EasyBed</span>
+          </div>
+          <div class="card-body">
+            <div class="card-name">Vogue</div>
+            <div class="card-type">4-Seater Sofa Bed · EasyBed System · Storage</div>
+            <div class="card-chips">
+              <span class="chip">Sofa Bed</span>
+              <span class="chip">Chaise</span>
+              <span class="chip green">Storage</span>
+              <span class="chip green">EasyBed 1-Hand</span>
+            </div>
+            <div class="card-dims"><strong>245 × 168.5 cm</strong> &nbsp;·&nbsp; 4 seats &nbsp;·&nbsp; Bed: 210 × 118 cm</div>
+            <div class="card-swatches">
+              <div class="swatch" style="background:#8c8c8c" title="Mineral Gray"></div>
+              <div class="swatch" style="background:#d4c8a8" title="Dune Beige"></div>
+              <span class="swatch-label">2 colors</span>
+            </div>
+            <div class="card-pricing">
+              <div class="price-see">See price →</div>
+              <div class="price-installment">Interest-free installments available</div>
+            </div>
+            <a href="https://budwing.com/en/collections/todos-os-sofas" class="card-cta" target="_blank">View &amp; Configure →</a>
+          </div>
+        </div>
+
+        <!-- 9. JORDAN — large family -->
+        <div class="product-card" data-tags="sofa-bed chaise storage large pet-proof">
+          <div class="card-img-area" style="background:linear-gradient(135deg,#303c28,#506040)">
+            <div class="card-bg-num">6</div>
+            <span class="card-badge" style="color:#303c28">For Large Families</span>
+          </div>
+          <div class="card-body">
+            <div class="card-name">Jordan</div>
+            <div class="card-type">5–6 Seater · Double Chaise Longue · Storage</div>
+            <div class="card-chips">
+              <span class="chip">Sofa Bed</span>
+              <span class="chip">Double Chaise</span>
+              <span class="chip green">Storage</span>
+              <span class="chip green">5–6 Seats</span>
+            </div>
+            <div class="card-dims"><strong>317 × 157 cm</strong> &nbsp;·&nbsp; 5–6 seats &nbsp;·&nbsp; Bed: 268 × 135 cm</div>
+            <div class="card-swatches">
+              <div class="swatch" style="background:#f0ece4" title="Snow Beige"></div>
+              <div class="swatch" style="background:#5c5c5c" title="Storm Grey"></div>
+              <div class="swatch" style="background:#6c7c5c" title="Moss Green"></div>
+              <span class="swatch-label">3 colors</span>
+            </div>
+            <div class="card-pricing">
+              <div class="price-see">See price →</div>
+              <div class="price-installment">Interest-free installments available</div>
+            </div>
+            <a href="https://budwing.com/en/collections/todos-os-sofas" class="card-cta" target="_blank">View &amp; Configure →</a>
+          </div>
+        </div>
+
+        <!-- 10. MELANIE — compact classic -->
+        <div class="product-card" data-tags="compact">
+          <div class="card-img-area" style="background:linear-gradient(135deg,#4c3c38,#7c6458)">
+            <div class="card-bg-num">3</div>
+            <span class="card-badge" style="color:#4c3c38">Compact Classic</span>
+          </div>
+          <div class="card-body">
+            <div class="card-name">Melanie</div>
+            <div class="card-type">3-Seater · Nordic Style · Wood Legs</div>
+            <div class="card-chips">
+              <span class="chip">3 Seats</span>
+              <span class="chip">Wood Legs</span>
+              <span class="chip">Nordic Style</span>
+            </div>
+            <div class="card-dims"><strong>187 × 62 cm</strong> &nbsp;·&nbsp; 3 seats &nbsp;·&nbsp; 48.6 kg — easy to move</div>
+            <div class="card-swatches">
+              <div class="swatch" style="background:#4478a0" title="Ocean Blue"></div>
+              <div class="swatch" style="background:#9c9c9c" title="Misty Grey"></div>
+              <div class="swatch" style="background:#585858" title="Graphite Grey"></div>
+              <div class="swatch" style="background:#c89858" title="Sahara Camel"></div>
+              <span class="swatch-label">4 colors</span>
+            </div>
+            <div class="card-pricing">
+              <div class="price-was">Was €599</div>
+              <div class="price-now">€359</div>
+              <div class="price-installment">or 12× €30/mo · 0% interest</div>
+            </div>
+            <a href="https://budwing.com/en/products/sofa-3-lugares-com-pernas-altas-madeira-melanie" class="card-cta" target="_blank">View &amp; Configure →</a>
+          </div>
+        </div>
+
+        <!-- 11. LYRA — compact modern -->
+        <div class="product-card" data-tags="compact">
+          <div class="card-img-area" style="background:linear-gradient(135deg,#5c3840,#8c5868)">
+            <div class="card-bg-num">3</div>
+            <span class="card-badge" style="color:#5c3840">Compact Modern</span>
+          </div>
+          <div class="card-body">
+            <div class="card-name">Lyra</div>
+            <div class="card-type">3-Seater · Contemporary · Metal Legs</div>
+            <div class="card-chips">
+              <span class="chip">3 Seats</span>
+              <span class="chip">Metal Legs</span>
+              <span class="chip green">Recycled Fabric</span>
+            </div>
+            <div class="card-dims"><strong>207 × 91 cm</strong> &nbsp;·&nbsp; 3 seats &nbsp;·&nbsp; High legs: 15 cm</div>
+            <div class="card-swatches">
+              <div class="swatch" style="background:#d4a8a8" title="Blush Pink"></div>
+              <span class="swatch-label">Blush Pink</span>
+            </div>
+            <div class="card-pricing">
+              <div class="price-was">Was €799</div>
+              <div class="price-now">€479</div>
+              <div class="price-installment">or 12× €40/mo · 0% interest</div>
+            </div>
+            <a href="https://budwing.com/en/products/sofa-3-lugares-com-pernas-altas-metal-lyra" class="card-cta" target="_blank">View &amp; Configure →</a>
+          </div>
+        </div>
+
+        <!-- 12. AVERY — sofa bed + poufs -->
+        <div class="product-card" data-tags="sofa-bed">
+          <div class="card-img-area" style="background:linear-gradient(135deg,#28282c,#484850)">
+            <div class="card-bg-num">3</div>
+            <span class="card-badge" style="color:#28282c">Sofa Bed + 2 Poufs</span>
+          </div>
+          <div class="card-body">
+            <div class="card-name">Avery</div>
+            <div class="card-type">3-Seater Sofa Bed · Includes 2 Matching Poufs</div>
+            <div class="card-chips">
+              <span class="chip">Sofa Bed</span>
+              <span class="chip green">+ 2 Poufs Included</span>
+            </div>
+            <div class="card-dims"><strong>248 × 117 cm</strong> &nbsp;·&nbsp; 3 seats &nbsp;·&nbsp; Bed: 187 × 117 cm</div>
+            <div class="card-swatches">
+              <div class="swatch" style="background:#141414" title="Midnight Black"></div>
+              <div class="swatch" style="background:#4c4c50" title="Volcanic Gray"></div>
+              <div class="swatch" style="background:#f0e8d8" title="Ivory Beige"></div>
+              <span class="swatch-label">3 colors</span>
+            </div>
+            <div class="card-pricing">
+              <div class="price-was">Was €599</div>
+              <div class="price-now">€499</div>
+              <div class="price-installment">or 12× €42/mo · 0% interest</div>
+            </div>
+            <a href="https://budwing.com/en/collections/todos-os-sofas" class="card-cta" target="_blank">View &amp; Configure →</a>
+          </div>
+        </div>
+
+        <!-- 13. ANGEL — chaise, no bed -->
+        <div class="product-card" data-tags="chaise compact">
+          <div class="card-img-area" style="background:linear-gradient(135deg,#384038,#5c645c)">
+            <div class="card-bg-num">3</div>
+            <span class="card-badge" style="color:#384038">Chaise · No Bed</span>
+          </div>
+          <div class="card-body">
+            <div class="card-name">Angel</div>
+            <div class="card-type">3-Seater · Reversible Chaise · Vintage Style</div>
+            <div class="card-chips">
+              <span class="chip">Chaise</span>
+              <span class="chip">Reversible</span>
+              <span class="chip">Wood Legs</span>
+              <span class="chip">Soft Seat</span>
+            </div>
+            <div class="card-dims"><strong>226 × 140 cm</strong> &nbsp;·&nbsp; 3 seats &nbsp;·&nbsp; 61.4 kg</div>
+            <div class="card-swatches">
+              <div class="swatch" style="background:#4478a0" title="Ocean Blue"></div>
+              <div class="swatch" style="background:#9c9c9c" title="Misty Grey"></div>
+              <div class="swatch" style="background:#c89858" title="Sahara Camel"></div>
+              <span class="swatch-label">3 colors</span>
+            </div>
+            <div class="card-pricing">
+              <div class="price-see">See price →</div>
+              <div class="price-installment">Interest-free installments available</div>
+            </div>
+            <a href="https://budwing.com/en/collections/todos-os-sofas" class="card-cta" target="_blank">View &amp; Configure →</a>
+          </div>
+        </div>
+
+        <!-- 14. NINA -->
+        <div class="product-card" data-tags="sofa-bed chaise storage">
+          <div class="card-img-area" style="background:linear-gradient(135deg,#2c4450,#486070)">
+            <div class="card-bg-num">3</div>
+            <span class="card-badge" style="color:#2c4450">Deep Storage</span>
+          </div>
+          <div class="card-body">
+            <div class="card-name">Nina</div>
+            <div class="card-type">3-Seater Sofa Bed · Reversible Chaise · Storage</div>
+            <div class="card-chips">
+              <span class="chip">Sofa Bed</span>
+              <span class="chip">Chaise</span>
+              <span class="chip green">Storage</span>
+            </div>
+            <div class="card-dims"><strong>239 × 122 cm</strong> &nbsp;·&nbsp; 3 seats &nbsp;·&nbsp; Bed: 207 × 122 cm</div>
+            <div class="card-swatches">
+              <div class="swatch" style="background:#4478a0" title="Ocean Blue"></div>
+              <div class="swatch" style="background:#c89858" title="Sahara Camel"></div>
+              <span class="swatch-label">2 colors</span>
+            </div>
+            <div class="card-pricing">
+              <div class="price-see">See price →</div>
+              <div class="price-installment">Interest-free installments available</div>
+            </div>
+            <a href="https://budwing.com/en/collections/todos-os-sofas" class="card-cta" target="_blank">View &amp; Configure →</a>
+          </div>
+        </div>
+
+        <!-- 15. MORGAN — sliding seat + headrests -->
+        <div class="product-card" data-tags="sofa-bed chaise large">
+          <div class="card-img-area" style="background:linear-gradient(135deg,#3c3428,#645848)">
+            <div class="card-bg-num">4</div>
+            <span class="card-badge" style="color:#3c3428">Classic Elegance</span>
+          </div>
+          <div class="card-body">
+            <div class="card-name">Morgan</div>
+            <div class="card-type">4-Seater Sofa Bed · Sliding Seat · Adjustable Headrests</div>
+            <div class="card-chips">
+              <span class="chip">Sofa Bed</span>
+              <span class="chip">Chaise</span>
+              <span class="chip green">Sliding Seat</span>
+              <span class="chip green">Adj. Headrests</span>
+            </div>
+            <div class="card-dims"><strong>236 × 100 cm</strong> &nbsp;·&nbsp; 4 seats &nbsp;·&nbsp; Classic style</div>
+            <div class="card-swatches">
+              <span class="swatch-label">See options online</span>
+            </div>
+            <div class="card-pricing">
+              <div class="price-see">See price →</div>
+              <div class="price-installment">Interest-free installments available</div>
+            </div>
+            <a href="https://budwing.com/en/collections/todos-os-sofas" class="card-cta" target="_blank">View &amp; Configure →</a>
+          </div>
+        </div>
+
+        <!-- 16. ZURIE — corner + storage -->
+        <div class="product-card" data-tags="sofa-bed storage large">
+          <div class="card-img-area" style="background:linear-gradient(135deg,#2c3430,#485450)">
+            <div class="card-bg-num">5</div>
+            <span class="card-badge" style="color:#2c3430">Corner Sofa Bed</span>
+          </div>
+          <div class="card-body">
+            <div class="card-name">Zurie</div>
+            <div class="card-type">4–5 Seater Corner Sofa Bed · Storage Ottoman</div>
+            <div class="card-chips">
+              <span class="chip">Sofa Bed</span>
+              <span class="chip green">Storage</span>
+              <span class="chip green">4–5 Seats</span>
+              <span class="chip">Corner Config.</span>
+            </div>
+            <div class="card-dims"><strong>248.5 × 120 cm</strong> &nbsp;·&nbsp; 4–5 seats &nbsp;·&nbsp; Bed: 235 × 120 cm</div>
+            <div class="card-swatches">
+              <div class="swatch" style="background:#9c9c9c" title="Fog Grey"></div>
+              <span class="swatch-label">Fog Grey</span>
+            </div>
+            <div class="card-pricing">
+              <div class="price-see">See price →</div>
+              <div class="price-installment">Interest-free installments available</div>
+            </div>
+            <a href="https://budwing.com/en/collections/todos-os-sofas" class="card-cta" target="_blank">View &amp; Configure →</a>
+          </div>
+        </div>
+
+        <!-- 17. LEAH — low profile -->
+        <div class="product-card" data-tags="sofa-bed chaise">
+          <div class="card-img-area" style="background:linear-gradient(135deg,#383430,#605848)">
+            <div class="card-bg-num">3</div>
+            <span class="card-badge" style="color:#383430">Low-Profile Style</span>
+          </div>
+          <div class="card-body">
+            <div class="card-name">Leah</div>
+            <div class="card-type">3-Seater Sofa Bed · Reversible Chaise · Low Design</div>
+            <div class="card-chips">
+              <span class="chip">Sofa Bed</span>
+              <span class="chip">Chaise</span>
+              <span class="chip green">Low Profile 69 cm</span>
+            </div>
+            <div class="card-dims"><strong>233 × 124 cm</strong> &nbsp;·&nbsp; 3 seats &nbsp;·&nbsp; Bed: 201 × 124 cm</div>
+            <div class="card-swatches">
+              <div class="swatch" style="background:#787880" title="Two-Tone Grey"></div>
+              <div class="swatch" style="background:#585858" title="Graphite Grey"></div>
+              <div class="swatch" style="background:#a4a4a8" title="Mist Grey"></div>
+              <span class="swatch-label">3 colors</span>
+            </div>
+            <div class="card-pricing">
+              <div class="price-see">See price →</div>
+              <div class="price-installment">Interest-free installments available</div>
+            </div>
+            <a href="https://budwing.com/en/collections/todos-os-sofas" class="card-cta" target="_blank">View &amp; Configure →</a>
+          </div>
+        </div>
+
+        <!-- 18. PEDRO — faux leather -->
+        <div class="product-card" data-tags="compact">
+          <div class="card-img-area" style="background:linear-gradient(135deg,#1c1c1c,#3c3c3c)">
+            <div class="card-bg-num">3</div>
+            <span class="card-badge" style="color:#1c1c1c">Faux Leather</span>
+          </div>
+          <div class="card-body">
+            <div class="card-name">Pedro</div>
+            <div class="card-type">3-Seater · Tufted Synthetic Leather · Classic</div>
+            <div class="card-chips">
+              <span class="chip">3 Seats</span>
+              <span class="chip green">Faux Leather</span>
+              <span class="chip">Tufted Design</span>
+            </div>
+            <div class="card-dims"><strong>170 × 60 cm</strong> &nbsp;·&nbsp; 3 seats &nbsp;·&nbsp; 38.6 kg — lightest</div>
+            <div class="card-swatches">
+              <div class="swatch" style="background:#1c1c1c" title="Ebony Black"></div>
+              <span class="swatch-label">Ebony Black</span>
+            </div>
+            <div class="card-pricing">
+              <div class="price-see">See price →</div>
+              <div class="price-installment">Interest-free installments available</div>
+            </div>
+            <a href="https://budwing.com/en/collections/todos-os-sofas" class="card-cta" target="_blank">View &amp; Configure →</a>
+          </div>
+        </div>
+
+      </div><!-- end product-grid -->
+
+      <!-- VIEW ALL -->
+      <div class="buybox-view-all">
+        <a href="https://budwing.com/en/collections/todos-os-sofas" target="_blank">View all 46 sofas in the full collection →</a>
+      </div>
+
+      <!-- FOOTER BAR -->
+      <div class="buybox-footer-bar">
+        <p>Not sure which sofa is right for your space? Our team will help you choose the perfect match — for free.</p>
+        <a href="https://budwing.com/en/pages/servicos" target="_blank">Chat with our team</a>
+      </div>
+
+    </div>
+  </section>
+
   <!-- ─── FEATURE BLOCKS ─── -->
   <section class="section-features">
     <div class="features-grid">
@@ -1378,5 +2352,23 @@
   </section>
 
 </div>
+
+<script>
+  document.querySelectorAll('.persona-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.persona-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      document.querySelectorAll('.product-card').forEach(card => {
+        const tags = card.dataset.tags || '';
+        if (filter === 'all' || tags.split(' ').includes(filter)) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    });
+  });
+</script>
 </body>
 </html>
