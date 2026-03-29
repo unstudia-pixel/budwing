@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Budwing — Find the Sofa That Actually Fits Your Life</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;600;700;800&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Newsreader:ital,wght@0,200;0,300;0,400;0,500;1,200;1,300;1,400;1,500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { font-size: 16px; }
+
+    body {
+      background: #f7f4f0;
+      font-family: 'Manrope', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      width: 1280px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    img { display: block; }
+
+    /* ─── NAV ─── */
+    .nav {
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 40px 24px 40px;
+    }
+
+    .nav-logo {
+      width: 111px;
+      height: 30px;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      height: 24px;
+    }
+
+    .nav-link {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 200;
+      font-size: 12px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .nav-link.active {
+      color: #fff;
+      border-bottom: 2px solid #fff;
+      padding-bottom: 6px;
+    }
+
+    .nav-link + .nav-link {
+      margin-left: 48px;
+    }
+
+    .nav-cta {
+      background: #fff;
+      padding: 8px 32px;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 200;
+      font-size: 12px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: #000;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative;
+      height: 978px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+    }
+
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-bg-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.4);
+    }
+
+    .hero-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, rgba(37,22,14,0.4), rgba(37,22,14,0));
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 64px;
+      max-width: 768px;
+    }
+
+    .hero-badge {
+      background: #3c2a21;
+      display: inline-block;
+      padding: 4px 16px;
+      margin-bottom: 32px;
+    }
+
+    .hero-badge span {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #fff;
+    }
+
+    .hero-heading {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 500;
+      font-size: 96px;
+      line-height: 100px;
+      letter-spacing: -4.8px;
+      color: #fbf9f6;
+      margin-bottom: 32px;
+    }
+
+    .hero-sub {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 400;
+      font-size: 20px;
+      line-height: 28px;
+      color: rgba(251,249,246,0.9);
+      max-width: 540px;
+      margin-bottom: 48px;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      background: #fbf9f6;
+      padding: 20px 40px;
+      text-decoration: none;
+      margin-top: 16px;
+    }
+
+    .hero-cta span {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #25160e;
+    }
+
+    .hero-cta-arrow {
+      width: 15px;
+      height: 15px;
+      object-fit: contain;
+    }
+
+    .trust-bar {
+      position: absolute;
+      bottom: 0;
+      left: 25%;
+      right: 0;
+      z-index: 3;
+      background: rgba(251,249,246,0.95);
+      backdrop-filter: blur(6px);
+      padding: 48px;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      height: 24px;
+    }
+
+    .trust-icon {
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .trust-label {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+      color: rgba(37,22,14,0.8);
+      white-space: nowrap;
+    }
+
+    /* ─── SECTION 2: WHY THIS IS HARD ─── */
+    .section-why {
+      background: #f7f4f0;
+      padding: 96px;
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 96px;
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+
+    .why-left {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      padding-bottom: 48px;
+    }
+
+    .why-number {
+      font-family: 'Newsreader', sans-serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 96px;
+      line-height: 96px;
+      color: #725a42;
+    }
+
+    .why-heading {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 400;
+      font-size: 60px;
+      line-height: 60px;
+      color: #1b1c1c;
+    }
+
+    .why-heading em {
+      font-family: 'Newsreader', sans-serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 64px;
+    }
+
+    .why-right {
+      border-left: 1px solid rgba(127,118,106,0.2);
+      padding-left: 49px;
+      display: flex;
+      flex-direction: column;
+      gap: 64px;
+    }
+
+    .pain-point {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pain-label {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 400;
+      font-size: 12px;
+      letter-spacing: 2.4px;
+      text-transform: uppercase;
+      color: #5e604d;
+    }
+
+    .pain-title {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: 24px;
+      line-height: 32px;
+      color: #1b1c1c;
+    }
+
+    .pain-body {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 26px;
+      color: #5e604d;
+      padding-top: 8px;
+    }
+
+    /* ─── GUIDED SELECTION ─── */
+    .section-guided {
+      background: #3c2a21;
+      padding: 128px 48px;
+    }
+
+    .guided-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 80px;
+      max-width: 1280px;
+    }
+
+    .guided-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+
+    .guided-sub-text {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 400;
+      font-size: 18px;
+      line-height: 28px;
+      color: rgba(255,255,255,0.6);
+      max-width: 360px;
+    }
+
+    .guided-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-width: 576px;
+    }
+
+    .guided-eyebrow {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 400;
+      font-size: 14px;
+      letter-spacing: 4.2px;
+      text-transform: uppercase;
+      color: #586330;
+    }
+
+    .guided-heading {
+      font-family: 'Newsreader', sans-serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: 60px;
+      line-height: 60px;
+      color: #fff;
+    }
+
+    .reality-cards {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1px;
+      background: #3e2723;
+      border: 1px solid #3e2723;
+      padding: 1px;
+    }
+
+    .reality-card {
+      background: #271310;
+      position: relative;
+      height: 314px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .reality-card-img {
+      position: absolute;
+      inset: 0;
+      opacity: 0.4;
+    }
+
+    .reality-card-img img {
+      width: 133.34%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      left: -16.67%;
+      top: 0;
+    }
+
+    .reality-card-content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .reality-card-title {
+      font-family: 'Newsreader', sans-serif;
+      font-weight: 400;
+      font-size: 24px;
+      line-height: 32px;
+      color: #fff;
+    }
+
+    .reality-card-sub {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 400;
+      font-size: 14px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+    }
+
+    /* ─── CATEGORY BREAKDOWN ─── */
+    .section-categories {
+      background: #f7f4f0;
+      display: flex;
+      flex-direction: column;
+      gap: 80px;
+      padding: 128px 0;
+    }
+
+    .categories-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 0 60px;
+      max-width: 1160px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .categories-heading {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 400;
+      font-size: 60px;
+      line-height: 60px;
+      letter-spacing: -3px;
+      color: #1c1c18;
+    }
+
+    .categories-desc {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 200;
+      font-size: 18px;
+      line-height: 29.25px;
+      color: #1c1c18;
+      max-width: 415px;
+    }
+
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(2, 360px);
+      width: 100%;
+    }
+
+    .category-card {
+      position: relative;
+      overflow: hidden;
+      height: 360px;
+    }
+
+    .category-card-img {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .category-card-img img {
+      width: 100%;
+      height: 177.78%;
+      object-fit: cover;
+      position: absolute;
+      left: 0;
+      top: -38.89%;
+    }
+
+    .category-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.4);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 48px;
+    }
+
+    .category-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 400;
+      font-size: 30px;
+      line-height: 36px;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+
+    .category-desc {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 20px;
+      color: rgba(255,255,255,0.8);
+      margin-bottom: 24px;
+    }
+
+    .category-link {
+      display: inline-block;
+      border-bottom: 1px solid #fff;
+      padding-bottom: 9px;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 24px;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    /* ─── FEATURE BLOCKS ─── */
+    .section-features {
+      background: #f7f4f0;
+      padding: 0 64px 128px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 48px;
+    }
+
+    .feature-item {
+      position: relative;
+      height: 127px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .feature-icon-bg {
+      background: #fbf9f6;
+      width: 64px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+    }
+
+    .feature-icon-bg img {
+      max-width: 24px;
+      max-height: 24px;
+      object-fit: contain;
+    }
+
+    .feature-name {
+      position: absolute;
+      top: 88px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #1b1c1a;
+    }
+
+    .feature-desc {
+      position: absolute;
+      top: 112px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 400;
+      font-size: 10px;
+      line-height: 15px;
+      color: #4f4540;
+    }
+
+    /* ─── SOCIAL PROOF ─── */
+    .section-social {
+      background: #5e604d;
+      padding: 128px 0;
+      overflow: hidden;
+    }
+
+    .social-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 40px;
+    }
+
+    .social-bg-number {
+      font-family: 'Newsreader', sans-serif;
+      font-weight: 200;
+      font-size: 240px;
+      line-height: 240px;
+      color: #fff;
+      opacity: 0.2;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .social-heading {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 400;
+      font-size: 60px;
+      line-height: 60px;
+      color: #fff;
+      text-align: center;
+      margin-top: -96px;
+      margin-bottom: 60px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .social-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 1152px;
+      width: 100%;
+    }
+
+    .social-card {
+      background: rgba(0,0,0,0.1);
+      backdrop-filter: blur(2px);
+      height: 162px;
+      position: relative;
+    }
+
+    .social-card-icon {
+      position: absolute;
+      top: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      object-fit: contain;
+      max-height: 32px;
+      max-width: 33px;
+    }
+
+    .social-card-title {
+      position: absolute;
+      top: 88px;
+      left: 32px;
+      right: 32px;
+      text-align: center;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 200;
+      font-size: 12px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: #fff;
+    }
+
+    .social-card-desc {
+      position: absolute;
+      top: 114px;
+      left: 32px;
+      right: 32px;
+      text-align: center;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 200;
+      font-size: 12px;
+      line-height: 16px;
+      color: rgba(255,255,255,0.7);
+    }
+
+    /* ─── DURABILITY ─── */
+    .section-durability {
+      background: #f7f4f0;
+      padding: 128px 48px;
+    }
+
+    .durability-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 96px;
+    }
+
+    .durability-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .durability-heading {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 400;
+      font-size: 48px;
+      line-height: 48px;
+      color: #271310;
+      text-align: center;
+    }
+
+    .durability-sub {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 24px;
+      color: #504442;
+      text-align: center;
+      max-width: 672px;
+    }
+
+    .durability-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 48px;
+    }
+
+    .durability-item {
+      position: relative;
+      height: 482.67px;
+    }
+
+    .durability-img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      aspect-ratio: 1;
+      overflow: hidden;
+    }
+
+    .durability-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .durability-item-title {
+      position: absolute;
+      top: 394.66px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      line-height: 28px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #1c1c19;
+    }
+
+    .durability-item-desc {
+      position: absolute;
+      top: 434.66px;
+      left: 0;
+      right: 0;
+      padding: 0 16px;
+      text-align: center;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 24px;
+      color: #504442;
+    }
+
+    /* ─── MORE THAN JUST A SOFA ─── */
+    .section-morethan {
+      background: #f7f4f0;
+      padding: 128px 32px;
+    }
+
+    .morethan-heading {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 400;
+      font-size: 36px;
+      line-height: 40px;
+      color: #25160e;
+      margin-bottom: 28px;
+      padding: 0 16px;
+    }
+
+    .morethan-cards {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1px;
+      background: rgba(211,195,189,0.2);
+      border: 1px solid rgba(211,195,189,0.2);
+      padding: 1px;
+    }
+
+    .morethan-card {
+      background: #fff;
+      padding: 40px 40px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .morethan-card-icon {
+      max-width: 24px;
+      max-height: 24px;
+      object-fit: contain;
+    }
+
+    .morethan-card-title {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #1a1c1c;
+      line-height: 16px;
+    }
+
+    .morethan-card-desc {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 20px;
+      color: #4f4540;
+    }
+
+    /* ─── LIFE PROOF ─── */
+    .section-lifeproof {
+      background: #000;
+      position: relative;
+      height: 913px;
+      overflow: hidden;
+    }
+
+    .lifeproof-bg {
+      position: absolute;
+      inset: 0;
+      opacity: 0.5;
+    }
+
+    .lifeproof-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .lifeproof-content {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0 32px;
+    }
+
+    .lifeproof-eyebrow {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 400;
+      font-size: 12px;
+      letter-spacing: 4.8px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .lifeproof-heading {
+      font-family: 'Newsreader', sans-serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 96px;
+      line-height: 96px;
+      color: #fff;
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .lifeproof-badges {
+      display: flex;
+      gap: 48px;
+      align-items: flex-start;
+    }
+
+    .lifeproof-badge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lifeproof-badge-icon {
+      object-fit: contain;
+      max-width: 32px;
+      max-height: 32px;
+    }
+
+    .lifeproof-badge-label {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 400;
+      font-size: 9.6px;
+      letter-spacing: 0.96px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.9);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    /* ─── DELIVERY ─── */
+    .section-delivery {
+      background: #f7f4f0;
+      padding: 128px 80px;
+    }
+
+    .delivery-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 64px;
+      max-width: 1280px;
+    }
+
+    .delivery-left {
+      grid-column: 1 / span 4;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .delivery-heading {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 400;
+      font-size: 36px;
+      line-height: 40px;
+      color: #25160e;
+    }
+
+    .delivery-desc {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 24px;
+      color: #4f4540;
+      padding-bottom: 16px;
+    }
+
+    .delivery-cta {
+      display: block;
+      background: #25160e;
+      padding: 20px 32px;
+      text-align: center;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .delivery-cards {
+      grid-column: 5 / span 8;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+
+    .delivery-card {
+      background: #fff;
+      border: 1px solid rgba(211,195,189,0.1);
+      padding: 33px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .delivery-card-icon {
+      max-width: 18px;
+      max-height: 18px;
+      object-fit: contain;
+    }
+
+    .delivery-card-title {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #211b0f;
+      line-height: 16px;
+    }
+
+    .delivery-card-desc {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 20px;
+      color: #4f4540;
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ─── NAVIGATION ─── -->
+  <nav class="nav">
+    <img class="nav-logo" src="https://www.figma.com/api/mcp/asset/b70b2f5a-71c2-4257-b7e2-aad3fa710fdd" alt="Budwing" />
+    <div class="nav-links">
+      <a href="#" class="nav-link active">Work</a>
+      <a href="#" class="nav-link">Studio</a>
+      <a href="#" class="nav-link">Archive</a>
+      <a href="#" class="nav-link">Journal</a>
+    </div>
+    <a href="#" class="nav-cta">Inquire</a>
+  </nav>
+
+  <!-- ─── HERO ─── -->
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="https://www.figma.com/api/mcp/asset/fbae5043-142d-4e28-b6a4-e9931939fa4b" alt="" />
+      <div class="hero-bg-overlay"></div>
+    </div>
+    <div class="hero-gradient"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge"><span>Archival Collection 2024</span></div>
+      <h1 class="hero-heading">Find the Sofa<br>That Actually<br>Fits Your Life.</h1>
+      <p class="hero-sub">Not just your space — your routine, your habits, your home. Handcrafted in Portugal for real living.</p>
+      <a href="#" class="hero-cta">
+        <span>Find My Sofa</span>
+        <img class="hero-cta-arrow" src="https://www.figma.com/api/mcp/asset/c6f8b89e-93a3-4e7c-9838-c67795c96f9f" alt="" />
+      </a>
+    </div>
+
+    <div class="trust-bar">
+      <div class="trust-grid">
+        <div class="trust-item">
+          <img class="trust-icon" src="https://www.figma.com/api/mcp/asset/037aeccf-8f71-4311-a74e-c96374711103" alt="" style="height:21px;width:22px;" />
+          <span class="trust-label">Made in Portugal</span>
+        </div>
+        <div class="trust-item">
+          <img class="trust-icon" src="https://www.figma.com/api/mcp/asset/1eb74c2e-4b0e-4fb4-bc68-dab0efb928c2" alt="" style="height:12px;width:24px;" />
+          <span class="trust-label">100,000+ Customers</span>
+        </div>
+        <div class="trust-item">
+          <img class="trust-icon" src="https://www.figma.com/api/mcp/asset/a69c33e8-2e3e-44cf-ac71-c075d004243e" alt="" style="height:16px;width:22px;" />
+          <span class="trust-label">Pay in 3x–12x</span>
+        </div>
+        <div class="trust-item">
+          <img class="trust-icon" src="https://www.figma.com/api/mcp/asset/08aa5cf1-b9ab-40f8-9d7e-23b2ce9328e8" alt="" style="height:16px;width:22px;" />
+          <span class="trust-label">Assembly Included</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── WHY THIS IS HARD ─── -->
+  <section class="section-why">
+    <div class="why-grid">
+      <div class="why-left">
+        <div class="why-number">01</div>
+        <h2 class="why-heading">Most People<br>Choose<br>The <em>Wrong</em> Sofa</h2>
+      </div>
+      <div class="why-right">
+        <div class="pain-point">
+          <div class="pain-label">The Volume Trap</div>
+          <div class="pain-title">The item dominates the room</div>
+          <p class="pain-body">Most showrooms are massive warehouses. In your living room, that same model chokes the flow of light and movement.</p>
+        </div>
+        <div class="pain-point">
+          <div class="pain-label">The Maintenance Myth</div>
+          <div class="pain-title">Impossible to keep clean</div>
+          <p class="pain-body">Design-forward pieces often neglect the reality of wine spills, muddy paws, and late-night snacks.</p>
+        </div>
+        <div class="pain-point">
+          <div class="pain-label">Structural Fatigue</div>
+          <div class="pain-title">Sagging after six months</div>
+          <p class="pain-body">Visible beauty hides hollow frames. We build sofas like architecture, intended to stand for decades.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── GUIDED SELECTION ─── -->
+  <section class="section-guided">
+    <div class="guided-inner">
+      <div class="guided-header">
+        <p class="guided-sub-text">Select the environment that best describes your daily life.</p>
+        <div class="guided-title-group">
+          <div class="guided-eyebrow">The Guided Experience</div>
+          <h2 class="guided-heading">Start With Your Reality</h2>
+        </div>
+      </div>
+      <div class="reality-cards">
+        <div class="reality-card">
+          <div class="reality-card-img">
+            <img src="https://www.figma.com/api/mcp/asset/47365c9a-836c-4577-8eec-e0bc38909fcd" alt="" />
+          </div>
+          <div class="reality-card-content">
+            <div class="reality-card-title">Small Space</div>
+            <div class="reality-card-sub">Compact Luxury</div>
+          </div>
+        </div>
+        <div class="reality-card">
+          <div class="reality-card-img">
+            <img src="https://www.figma.com/api/mcp/asset/622502db-2bed-45ec-9caa-c62a3cae0bd9" alt="" />
+          </div>
+          <div class="reality-card-content">
+            <div class="reality-card-title">Family Home</div>
+            <div class="reality-card-sub">Durability First</div>
+          </div>
+        </div>
+        <div class="reality-card">
+          <div class="reality-card-img">
+            <img src="https://www.figma.com/api/mcp/asset/deab19d1-0a1a-453b-ae46-179ccf149774" alt="" />
+          </div>
+          <div class="reality-card-content">
+            <div class="reality-card-title">Kids/Pets</div>
+            <div class="reality-card-sub">Stain Proof</div>
+          </div>
+        </div>
+        <div class="reality-card">
+          <div class="reality-card-img">
+            <img src="https://www.figma.com/api/mcp/asset/6126ceeb-a6fb-48d4-9f60-f451f74cfc46" alt="" />
+          </div>
+          <div class="reality-card-content">
+            <div class="reality-card-title">Design Focus</div>
+            <div class="reality-card-sub">Visual Statement</div>
+          </div>
+        </div>
+        <div class="reality-card">
+          <div class="reality-card-img">
+            <img src="https://www.figma.com/api/mcp/asset/4662a249-1abc-4448-9b4e-60b57ad957f5" alt="" />
+          </div>
+          <div class="reality-card-content">
+            <div class="reality-card-title">Guests</div>
+            <div class="reality-card-sub">Multifunctional</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CATEGORY BREAKDOWN ─── -->
+  <section class="section-categories">
+    <div class="categories-header">
+      <h2 class="categories-heading">Four Types.<br>No Confusion.</h2>
+      <p class="categories-desc">We don't offer infinite choice. We offer four perfect archetypes, engineered to cover every functional requirement of modern life.</p>
+    </div>
+    <div class="categories-grid">
+      <div class="category-card">
+        <div class="category-card-img">
+          <img src="https://www.figma.com/api/mcp/asset/7993bf64-e924-4bf4-9a32-3584edee1135" alt="" />
+        </div>
+        <div class="category-card-overlay">
+          <h3 class="category-title">Sofa Beds</h3>
+          <p class="category-desc">Reality: Most sofa beds are terrible sofas. Ours aren't.</p>
+          <a href="#" class="category-link">Explore Sofa Beds</a>
+        </div>
+      </div>
+      <div class="category-card">
+        <div class="category-card-img">
+          <img src="https://www.figma.com/api/mcp/asset/027900bd-a707-41ab-9aa5-c41f3c05040f" alt="" />
+        </div>
+        <div class="category-card-overlay">
+          <h3 class="category-title">Chaise Longue</h3>
+          <p class="category-desc">Reality: Perfect for couples who both want to stretch out.</p>
+          <a href="#" class="category-link">Explore Chaises</a>
+        </div>
+      </div>
+      <div class="category-card">
+        <div class="category-card-img">
+          <img src="https://www.figma.com/api/mcp/asset/936c16f8-325e-4ce7-87c2-79856e42ebf3" alt="" />
+        </div>
+        <div class="category-card-overlay">
+          <h3 class="category-title">Corner &amp; Large</h3>
+          <p class="category-desc">Reality: The centerpiece of a busy social home.</p>
+          <a href="#" class="category-link">Explore Large Sofas</a>
+        </div>
+      </div>
+      <div class="category-card">
+        <div class="category-card-img">
+          <img src="https://www.figma.com/api/mcp/asset/f41429ba-7411-47e0-877d-3d043eb43a22" alt="" />
+        </div>
+        <div class="category-card-overlay">
+          <h3 class="category-title">Compact Sofas</h3>
+          <p class="category-desc">Reality: Architectural style for restricted square footage.</p>
+          <a href="#" class="category-link">Explore Compacts</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FEATURE BLOCKS ─── -->
+  <section class="section-features">
+    <div class="features-grid">
+      <div class="feature-item">
+        <div class="feature-icon-bg">
+          <img src="https://www.figma.com/api/mcp/asset/87018a37-b591-4189-9839-1674ceb93df7" alt="" />
+        </div>
+        <div class="feature-name">Built-in Storage</div>
+        <div class="feature-desc">Hidden drawers for bedding.</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon-bg">
+          <img src="https://www.figma.com/api/mcp/asset/2a634f0d-0146-497c-be68-5c506ac5cbb8" alt="" />
+        </div>
+        <div class="feature-name">Reversible Chaise</div>
+        <div class="feature-desc">Switch sides in minutes.</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon-bg">
+          <img src="https://www.figma.com/api/mcp/asset/e354ae45-4e91-468f-8954-1173aba02f8b" alt="" />
+        </div>
+        <div class="feature-name">Adjustable Headrests</div>
+        <div class="feature-desc">8 levels of ergonomic comfort.</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon-bg">
+          <img src="https://www.figma.com/api/mcp/asset/373bd991-bbb6-4aaf-8b97-989fa8464b21" alt="" />
+        </div>
+        <div class="feature-name">Sliding Seats</div>
+        <div class="feature-desc">Extend your depth on demand.</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon-bg">
+          <img src="https://www.figma.com/api/mcp/asset/793fbdda-5baf-40c6-ad92-fa72a22c40ec" alt="" />
+        </div>
+        <div class="feature-name">Easy Bed Systems</div>
+        <div class="feature-desc">Smooth 3-second transition.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SOCIAL PROOF ─── -->
+  <section class="section-social">
+    <div class="social-inner">
+      <div class="social-bg-number">100k+</div>
+      <h2 class="social-heading">Archives in Homes Globally.</h2>
+      <div class="social-cards">
+        <div class="social-card">
+          <img class="social-card-icon" src="https://www.figma.com/api/mcp/asset/f7522803-136c-42b0-bf4c-73b46004c0d5" alt="" />
+          <div class="social-card-title">Room of Choice</div>
+          <div class="social-card-desc">White-glove delivery to any room in your residence.</div>
+        </div>
+        <div class="social-card">
+          <img class="social-card-icon" src="https://www.figma.com/api/mcp/asset/0e4e6f33-c890-4cd6-9c5b-a07e1bca52b1" alt="" />
+          <div class="social-card-title">Instant Assembly</div>
+          <div class="social-card-desc">Our team handles the precision build upon arrival.</div>
+        </div>
+        <div class="social-card">
+          <img class="social-card-icon" src="https://www.figma.com/api/mcp/asset/45697107-6b92-4ad2-b606-de695e8af7a8" alt="" />
+          <div class="social-card-title">Lifetime Warranty</div>
+          <div class="social-card-desc">A commitment to structural integrity for life.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── DURABILITY ─── -->
+  <section class="section-durability">
+    <div class="durability-inner">
+      <div class="durability-header">
+        <h2 class="durability-heading">Built for Daily Use</h2>
+        <p class="durability-sub">Crafted in Portugal using generational techniques and materials designed to withstand the entropy of real life.</p>
+      </div>
+      <div class="durability-grid">
+        <div class="durability-item">
+          <div class="durability-img">
+            <img src="https://www.figma.com/api/mcp/asset/8d0e9d84-f77e-464d-976c-a3f2517d4376" alt="" />
+          </div>
+          <div class="durability-item-title">Solid Frame</div>
+          <div class="durability-item-desc">FSC-certified kiln-dried beechwood. No particle board. No shortcuts.</div>
+        </div>
+        <div class="durability-item">
+          <div class="durability-img">
+            <img src="https://www.figma.com/api/mcp/asset/d08ae4e8-ba38-4306-9228-184884de4464" alt="" />
+          </div>
+          <div class="durability-item-title">Performance Textiles</div>
+          <div class="durability-item-desc">Linen blends with the durability of heavy canvas. Spill-resistant and pet-friendly.</div>
+        </div>
+        <div class="durability-item">
+          <div class="durability-img">
+            <img src="https://www.figma.com/api/mcp/asset/9e20c88a-460b-454b-801e-78bc16643fe9" alt="" />
+          </div>
+          <div class="durability-item-title">High-Density Core</div>
+          <div class="durability-item-desc">Cold-cured foam that remembers its shape. Supportive, never sagging.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── MORE THAN JUST A SOFA ─── -->
+  <section class="section-morethan">
+    <h2 class="morethan-heading">More Than Just a Sofa</h2>
+    <div class="morethan-cards">
+      <div class="morethan-card">
+        <img class="morethan-card-icon" src="https://www.figma.com/api/mcp/asset/214b4d13-f108-479d-81a8-02f1f305ec80" alt="" />
+        <div class="morethan-card-title">Hidden Storage</div>
+        <p class="morethan-card-desc">Seamlessly integrated storage for blankets and seasonal items.</p>
+      </div>
+      <div class="morethan-card">
+        <img class="morethan-card-icon" src="https://www.figma.com/api/mcp/asset/f1c67ffc-f614-4c63-b640-fc5d5cbbab04" alt="" />
+        <div class="morethan-card-title">Reversible Chaise</div>
+        <p class="morethan-card-desc">Switch sides in under 5 minutes as your room layout evolves.</p>
+      </div>
+      <div class="morethan-card">
+        <img class="morethan-card-icon" src="https://www.figma.com/api/mcp/asset/fe2d55a0-add3-451d-8cf9-9ee884576d18" alt="" />
+        <div class="morethan-card-title">Adjustable<br>Headrests</div>
+        <p class="morethan-card-desc">Ergonomic support that tucks away to maintain low-profile aesthetics.</p>
+      </div>
+      <div class="morethan-card">
+        <img class="morethan-card-icon" src="https://www.figma.com/api/mcp/asset/04bc0799-24e7-48da-b997-0726cbf91220" alt="" />
+        <div class="morethan-card-title">Sliding Seats</div>
+        <p class="morethan-card-desc">Expand your seat depth for a cinema-style lounging experience.</p>
+      </div>
+      <div class="morethan-card">
+        <img class="morethan-card-icon" src="https://www.figma.com/api/mcp/asset/15af3013-2ace-4d5c-acbc-0a93bbcbcfe8" alt="" />
+        <div class="morethan-card-title">Easy Bed Systems</div>
+        <p class="morethan-card-desc">Italian-engineered mechanisms for effortless conversion.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── LIFE PROOF ─── -->
+  <section class="section-lifeproof">
+    <div class="lifeproof-bg">
+      <img src="https://www.figma.com/api/mcp/asset/0c20018a-9646-4d9e-ac8e-c6a58cc9908c" alt="" />
+    </div>
+    <div class="lifeproof-content">
+      <p class="lifeproof-eyebrow">Spills, Kids, Pets</p>
+      <h2 class="lifeproof-heading">Life-Proof Archival<br>Engineering</h2>
+      <div class="lifeproof-badges">
+        <div class="lifeproof-badge">
+          <img class="lifeproof-badge-icon" src="https://www.figma.com/api/mcp/asset/8dac6d0c-9b57-4bca-9c20-0f2f472fb2ea" alt="" style="max-height:30px;" />
+          <span class="lifeproof-badge-label">Stain Resistant</span>
+        </div>
+        <div class="lifeproof-badge">
+          <img class="lifeproof-badge-icon" src="https://www.figma.com/api/mcp/asset/20680526-97c4-4d36-b5fc-2b079a49656e" alt="" style="max-height:28px;" />
+          <span class="lifeproof-badge-label">Claw Proof</span>
+        </div>
+        <div class="lifeproof-badge">
+          <img class="lifeproof-badge-icon" src="https://www.figma.com/api/mcp/asset/cd7c9f74-f5cf-4c57-9068-e072e5de4028" alt="" style="max-height:31px;" />
+          <span class="lifeproof-badge-label">Removable Covers</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── NO STRESS DELIVERY ─── -->
+  <section class="section-delivery">
+    <div class="delivery-grid">
+      <div class="delivery-left">
+        <h2 class="delivery-heading">No Stress Delivery</h2>
+        <p class="delivery-desc">From the factory floor to your living room rug, we handle the weight.</p>
+        <a href="#" class="delivery-cta">Choose Your Delivery Option</a>
+      </div>
+      <div class="delivery-cards">
+        <div class="delivery-card">
+          <img class="delivery-card-icon" src="https://www.figma.com/api/mcp/asset/f1c6e0e4-72fb-4d77-8762-a8d988f34538" alt="" />
+          <div class="delivery-card-title">Full Assembly</div>
+          <p class="delivery-card-desc">We build it where it belongs. No manuals, no hex keys for you.</p>
+        </div>
+        <div class="delivery-card">
+          <img class="delivery-card-icon" src="https://www.figma.com/api/mcp/asset/22f5de09-2d99-41f4-ba62-7f687289208a" alt="" />
+          <div class="delivery-card-title">Room Placement</div>
+          <p class="delivery-card-desc">White-glove delivery to any room in your home.</p>
+        </div>
+        <div class="delivery-card">
+          <img class="delivery-card-icon" src="https://www.figma.com/api/mcp/asset/faa59adc-b2d6-489e-953a-1e54b78c15b7" alt="" />
+          <div class="delivery-card-title">Old Removal</div>
+          <p class="delivery-card-desc">We take away your old sofa responsibly on the same day.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>
